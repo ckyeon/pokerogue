@@ -1172,7 +1172,9 @@ export class PartyUiHandler extends MessageUiHandler {
           break;
         }
         if (this.cursor < battlerCount) {
-          success = this.setCursor(this.lastRightPokemonCursor || battlerCount);
+          // The remembered slot can be out of range if the battle format or party size has changed since it was stored
+          const isBenchedSlot = this.lastRightPokemonCursor >= battlerCount && this.lastRightPokemonCursor < slotCount;
+          success = this.setCursor(isBenchedSlot ? this.lastRightPokemonCursor : battlerCount);
           break;
         }
     }
